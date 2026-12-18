@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BasisPing</title>
+    <script>
+      // GitHub Pages SPA fallback. Unknown paths are redirected to the app root with a
+      // hash route, e.g. /basisping/app -> /basisping/#/app, so deep links keep working.
+      (function () {
+        var l = window.location
+        var p = l.pathname.replace(/\/+$/, '')
+        var m = p.match(/^(.*)\/app$/)
+        if (m) {
+          l.replace(m[1] + '/' + l.search + '#/app')
+        } else {
+          // Unknown path: go up to the containing directory (the app root for one-level subpaths).
+          var root = p.replace(/\/[^/]*$/, '/') || '/'
+          l.replace(root + l.search + l.hash)
+        }
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>
